@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSK 6A Vocabulary</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .vocab-row:hover {
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        
+        .lesson-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+        
+        .lesson-tab {
+            background-color: transparent;
+            color: #6b7280;
+        }
+        
+        .lesson-tab:hover {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+        
+        .lesson-tab.active {
+            background-color: #4f46e5;
+            color: white;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full bg-gradient-to-br from-blue-50 to-indigo-50 overflow-auto">
+   <div class="max-w-7xl mx-auto p-6"><!-- Header -->
+    <div class="text-center mb-8">
+     <h1 id="mainTitle" class="text-4xl font-bold text-indigo-900 mb-2">Kosakata HSK 6A</h1>
+     <p id="subtitle" class="text-xl text-indigo-600">Pelajaran 1-20</p>
+    </div><!-- Search Bar -->
+    <div class="mb-6 relative max-w-2xl mx-auto">
+     <svg class="search-icon w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+     </svg><input type="text" id="searchInput" placeholder="Cari karakter, pinyin, atau arti..." class="w-full pl-12 pr-4 py-3 rounded-lg border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none shadow-sm">
+    </div><!-- Lesson Tabs -->
+    <div class="mb-6">
+     <div class="bg-white rounded-lg shadow-lg p-2">
+      <div class="flex flex-wrap gap-1" id="lessonTabs"><button onclick="showAllLessons()" class="lesson-tab px-4 py-2 rounded-md font-semibold transition active">Semua</button>
+      </div>
+     </div>
+    </div><!-- Vocabulary Table Container -->
+    <div id="vocabContainer"></div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "Kosakata HSK 6A",
+            subtitle: "Pelajaran 1-20",
+            background_color: "#eff6ff",
+            surface_color: "#ffffff",
+            text_color: "#1e1b4b",
+            primary_action_color: "#4f46e5",
+            secondary_action_color: "#6366f1",
+            font_family: "sans-serif",
+            font_size: 16
+        };
+
+        const vocabularyData = {
+            "Lesson 01": [
+                ["启示", "qǐshì", "pencerahan, inspirasi, ilham"],
+                ["老公", "lǎo ɡōnɡ", "suami"],
+                ["爽快", "shuǎnɡkuai", "terus terang, rela dana cepat"],
+                ["巴不得", "bābudé", "ingin sekali (berbuat sesuatu), tidak tahan"],
+                ["嚷", "rǎnɡ", "berteriak2, membuat keributan"],
+                ["拿手", "náshǒu", "ahli, mahir"],
+                ["佳肴", "jiāyáo", "makanan enak"],
+                ["异常", "yìchánɡ", "luar biasa, teramat sangat"],
+                ["勤劳", "qínláo", "bekerja keras, rajin"],
+                ["绅士", "shēnshì", "priayi / orang yg berpengaruh dari gelar"],
+                ["风度", "fēnɡdù", "elegansi / sikap yg anggun"],
+                ["十足", "shízú", "sepenuhnya"],
+                ["督促", "dūcù", "mengawasi dan mendesak"],
+                ["打架", "dǎjià", "berkelahi"],
+                ["别扭", "biéniu", "aneh2 (bermakna negatif)"],
+                ["融洽", "rónɡqià", "harmonis"],
+                ["亲密", "qīnmì", "karib"],
+                ["忽略", "hūlüè", "mengabaikan / melalaikan"],
+                ["嫉妒", "jídù", "cemburu / iri hati"],
+                ["滔滔不绝", "tāotāo-bùjué", "bicara tanpa henti2nya"],
+                ["嘲笑", "cháoxiào", "menertawakan / mengejek"],
+                ["讨好", "tǎo hǎo", "mengambil muka"],
+                ["郑重", "zhènɡzhònɡ", "sungguh2 / serius"],
+                ["当面", "dānɡ miàn", "depan muka / berhadapan"],
+                ["人家", "rénjia", "orang lain"],
+                ["附和", "fùhè", "meniru, menyetujui"],
+                ["大伙儿", "dàhuǒr", "kita semua"],
+                ["和睦", "hémù", "harmoni, rukun"],
+                ["宽容", "kuānrónɡ", "toleran, bermurah hati"],
+                ["疑惑", "yí huò", "ragu2"],
+                ["反问", "fǎnwèn", "bertanya balik"],
+                ["瞬间", "shùnjiān", "sekejab"],
+                ["鸦雀无声", "yāquè-wúshēnɡ", "sunyi senyap"],
+                ["启蒙", "qǐménɡ", "mengajar pendidikan dasar"],
+                ["任", "rèn", "satuan u/ jabatan, pekerjaan"],
+                ["反驳", "fǎnbó", "membantah, menyanggah"],
+                ["意识", "yìshí", "menyadari, kesadaran"],
+                ["实行", "shíxínɡ", "mempraktekkan, menjalankan"],
+                ["严厉", "yánlì", "keras, pedas"],
+                ["约束", "yuēshù", "membatasi, mengekang"]
+            ],
+            "Lesson 02": [
+                ["和蔼", "hé ǎi", "baik hati, ramah"],
+                ["和气", "hé qi", "lemah lembut, sopan"],
+                ["目光", "mù ɡuānɡ", "ekspresi di mata seseorang"],
+                ["慈祥", "cí xiánɡ", "(dari seorang penatua) baik hati, ramah"],
+                ["跨", "kuà", "melangkah, menjangkau"],
+                ["自主", "zì zhǔ", "memutuskan untuk diri sendiri"],
+                ["甭", "bénɡ", "tidak perlu"],
+                ["脱离", "tuō lí", "melepaskan diri dari"],
+                ["诱惑", "yòu huò", "membujuk, menggoda, memikat"],
+                ["无比", "wú bǐ", "tak tertandingi"],
+                ["向往", "xiànɡ wǎnɡ", "dirindukan, dinantikan"],
+                ["孤独", "ɡū dú", "sendirian, sendiri"],
+                ["哭鼻子", "kū bí zi", "menangis, terisak"],
+                ["片刻", "piàn kè", "sebentar, momen"],
+                ["步伐", "bù fá", "langkah, kecepatan"],
+                ["包围", "bāo wéi", "mengitari, mengelilingi"],
+                ["感染", "ɡǎn rǎn", "menginfeksi, mempengaruhi"],
+                ["恨不得", "hèn bù dé", "cemas, sekarat atau gatal"],
+                ["跟前", "ɡēn qián", "di depan, dekat disisi seseorang"],
+                ["团圆", "tuán yuán", "bersatu kembali"],
+                ["近来", "jìn lái", "baru-baru ini, akhir-akhir ini"],
+                ["酝酿", "yùn niànɡ", "difermentasi, memikirkan"],
+                ["刹那", "chà nà", "sekejap, sepersekian detik"],
+                ["反常", "fǎn chánɡ", "tidak biasa, abnormal"],
+                ["埋怨", "mán yuàn", "mengeluh, disalahkan"],
+                ["体谅", "tǐ liànɡ", "menunjukkan pengertian dan simpati"],
+                ["无精打采", "wú jīnɡ dǎ cǎi", "lesu, putus asa"],
+                ["规划", "ɡuī huà", "merencanakan"],
+                ["熬", "áo", "bertahan, menanggung, merebus"],
+                ["漫长", "màn chánɡ", "sangat panjang, tak berujung"],
+                ["寂静", "jì jìnɡ", "hening, sunyi senyap"],
+                ["稿件", "ɡǎo jiàn", "naskah/artikel, tulisan"],
+                ["难得", "nán dé", "sulit didapat, jarang"],
+                ["心疼", "xīn ténɡ", "sayang, merasa kasihan"],
+                ["掩饰", "yǎn shì", "menutupi, menyembunyikan"],
+                ["隐瞒", "yǐn mán", "menyembunyikan, menutupi kebenaran"],
+                ["唠叨", "láo dao", "mengoceh, cerewet, mengomel"],
+                ["吃苦", "chī kǔ", "menanggung kesulitan, menderita"],
+                ["欣慰", "xīn wèi", "puas, lega"],
+                ["本事", "běn shi", "kemampuan, kapabilitas"],
+                ["皱纹", "zhòu wén", "kerut"],
+                ["顿时", "dùn shí", "segera, tiba2"],
+                ["不由得", "bù yóu dé", "tidak dapat membantu"],
+                ["热泪盈眶", "rè lèi yínɡ kuànɡ", "terharu, berlinang air mata kegembiraan"]
+            ],
+            "Lesson 03": [
+                ["月饼", "yuè bǐnɡ", "kue bulan"],
+                ["清晨", "qīnɡ chén", "awal pagi"],
+                ["迎面", "yínɡ miàn", "head-on, tatap muka"],
+                ["模样", "mú yànɡ", "penampilan, rupa"],
+                ["打量", "dǎ lianɡ", "mengamati, melihat keseluruhan"],
+                ["番", "fān", "(menunjukkan proses atau tindakan) macam, kali"],
+                ["搓", "cuō", "menggosok tangan"],
+                ["迟疑", "chí yí", "ragu-ragu"],
+                ["拜托", "bài tuō", "meminta bantuan, meminta tolong"],
+                ["饱经沧桑", "bǎo jīnɡ-cānɡ sānɡ", "kenyang dengan pengalaman hidup"],
+                ["流露", "liú lù", "menunjukkan secara tidak sengaja (satu pikiran atau perasaan)"],
+                ["朴实", "pǔ shí", "tulus, jujur, bersahaja"],
+                ["过于", "ɡuò yú", "terlalu, sangat"],
+                ["操劳", "cāo láo", "bekerja keras"],
+                ["胡须", "hú xū", "kumis, jenggot"],
+                ["起码", "qǐ mǎ", "minimal, setidaknya"],
+                ["口音", "kǒu yīn", "aksen, logat"],
+                ["乡镇", "xiānɡ zhèn", "kampung, pedesaan"],
+                ["原先", "yuán xiān", "bekas, asli"],
+                ["裁缝", "cái fenɡ", "penjahit"],
+                ["港口", "ɡǎnɡ kǒu", "pelabuhan"],
+                ["斯文", "sī wen", "berbudi luhur, sopan, lemah lembut"],
+                ["心眼儿", "xīn yǎnr", "niat, (mata) hati"],
+                ["信誉", "xìn yù", "gengsi, reputasi, wibawa"],
+                ["欺骗", "qī piàn", "menipu"],
+                ["学位", "xué wèi", "gelar akademis"],
+                ["一流", "yì liú", "kelas utama, kelas satu"],
+                ["主管", "zhǔ ɡuǎn", "penanggung jawab, manajer"],
+                ["助手", "zhù shǒu", "asisten"],
+                ["骨干", "ɡǔ ɡàn", "tulang punggung, andalan"],
+                ["小心翼翼", "xiǎo xīn-yì yì", "dengan sangat hati-hati"],
+                ["喜悦", "xǐ yuè", "menyenangkan, menggembirakan"],
+                ["拨", "bō", "memanggil, menghubungi (telepon)"],
+                ["仍旧", "rénɡ jiù", "tetap saja, seperti biasa"],
+                ["隐约", "yǐn yuē", "sayup-sayup, samar-samar"],
+                ["浑身", "hún shēn", "di seluruh tubuh, dari kepala hingga tumit"],
+                ["馅儿", "xiànr", "mengisi, isian (bakpao, dll)"],
+                ["灿烂", "càn làn", "megah, luar biasa, cemerlang"],
+                ["惦记", "diàn jì", "terus memikirkan, menjadi perhatian"],
+                ["丢人", "diū rén", "dipermalukan, kehilangan muka"],
+                ["炫耀", "xuàn yào", "memamerkan"],
+                ["面子", "miàn zi", "muka, reputasi"],
+                ["辜负", "ɡū fù", "mengecewakan, menyia-nyiakan, menghianati"],
+                ["期望", "qī wànɡ", "berharap, mengharapkan"]
+            ],
+            "Lesson 04": [
+                ["厌倦", "yàn juàn", "lelah, letih, penat"],
+                ["厌恶", "yàn wù", "membenci, menjijikkan"],
+                ["倘若", "tǎnɡ ruò", "jika, seandainya"],
+                ["发觉", "fā jué", "menemukan, menyadari"],
+                ["承诺", "chénɡ nuò", "berjanji"],
+                ["草率", "cǎo shuài", "ceroboh, gegabah"],
+                ["对抗", "duì kànɡ", "melawan, menentang"],
+                ["尝试", "chánɡ shì", "mencoba"],
+                ["盲目", "mánɡ mù", "buta, tanpa tujuan"],
+                ["乘", "chénɡ", "memanfaatkan, mengambil peluang/kesempatan"],
+                ["喘气", "chuǎn qì", "bernapas dalam-dalam, terengah-engah"],
+                ["饶恕", "ráo shù", "memaafkan, mengampuni"],
+                ["强迫", "qiǎnɡ pò", "memaksa, mendesak"],
+                ["实施", "shí shī", "melaksanakan, menerapkan"],
+                ["不料", "bú liào", "tanpa diduga, sangat mengejutkan"],
+                ["猛烈", "měnɡ liè", "sengit, kejam, dahsyat"],
+                ["子弹", "zǐ dàn", "peluru"],
+                ["蔑视", "miè shì", "memandang rendah, meremehkan"],
+                ["眼光", "yǎn ɡuānɡ", "pandangan"],
+                ["盯", "dīnɡ", "menatap"],
+                ["愤怒", "fèn nù", "geram, murka"],
+                ["愚蠢", "yú chǔn", "bodoh, tolol"],
+                ["家伙", "jiā huo", "utk menunjuk orang yg kurang dihormati"],
+                ["可恶", "kě wù", "penuh kebencian, terkutuk"],
+                ["耍", "shuǎ", "memainkan, bermain (muslihat)"],
+                ["流氓", "liú mánɡ", "nakal, penjahat"],
+                ["扁", "biǎn", "datar, pipih"],
+                ["夕阳", "xī yánɡ", "matahari terbenam"],
+                ["留神", "liú shén", "berhati-hati, melihat keluar"],
+                ["打猎", "dǎ liè", "berburu"],
+                ["不顾", "bú ɡù", "tidak memperdulikan"],
+                ["挣扎", "zhēnɡ zhá", "berjuang"],
+                ["窜", "cuàn", "melarikan diri, bergegas"],
+                ["摆脱", "bǎi tuō", "membebaskan diri"],
+                ["死亡", "sǐ wánɡ", "mati, meninggal"],
+                ["恰巧", "qià qiǎo", "kebetulan"],
+                ["毫无", "háo wú", "tidak sedikit pun, tanpa"],
+                ["抵抗", "dǐ kànɡ", "melawan"],
+                ["部位", "bù wèi", "(terutama tubuh manusia) bagian, posisi"],
+                ["悲惨", "bēi cǎn", "sengsara, tragis, menyedihkan"],
+                ["未免", "wèi miǎn", "sebaliknya, tak terhindarkan, agak"],
+                ["残忍", "cán rěn", "kejam, zalim"],
+                ["良心", "liánɡ xīn", "hati nurani"],
+                ["锋利", "fēnɡ lì", "tajam, pedas (perkataan)"],
+                ["缠绕", "chán rào", "membelit, untuk angin, berbelit-belit, berlarut-larut"],
+                ["耗费", "hào fèi", "menghabiskan, mengkonsumsi"],
+                ["缺口", "quē kǒu", "gap, celah, kekurangan"],
+                ["举世瞩目", "jǔ shì zhǔ mù", "menarik perhatian dunia"]
+            ],
+            "Lesson 05": [
+                ["迫不及待", "pòbù-jídài", "tidak sabar menunggu"],
+                ["依靠", "yīkào", "bersandar pada"],
+                ["借助", "jièzhù", "dengan bantuan"],
+                ["勉强", "miǎnqiǎnɡ", "secara terpaksas"],
+                ["机构", "jīɡòu", "organisasi, institusi"],
+                ["栋", "dònɡ", "satuan untuk rumah"],
+                ["兴致勃勃", "xīnɡzhì-bóbó", "dengan penuh minat"],
+                ["专程", "zhuānchénɡ", "untuk tujuan khusus"],
+                ["修养", "xiūyǎnɡ", "ilmu pengetahuan, budi"],
+                ["接连", "jiēlián", "berturut-turut, terus menerus"],
+                ["涉及", "shèjí", "menyangkut, bertalian dengan"],
+                ["隐私", "yǐn sī", "rahasia pribadi"],
+                ["反感", "fǎnɡǎn", "antipati"],
+                ["火药", "huǒyào", "bubuk mesiu"],
+                ["忍耐", "rěnnai", "sabar, menahan diri"],
+                ["着想", "zhuóxiǎnɡ", "mempertimbangkan (kepentingan)"],
+                ["策划", "cèhuà", "merencanakan, merekayasa"],
+                ["达成", "dáchénɡ", "mencapai persetujuan"],
+                ["口气", "kǒuqì", "gaya & nada bicara"],
+                ["缓和", "huǎnhé", "reda, tenang"],
+                ["随意", "suíyì", "semaunya, sesukanya, semau hati"],
+                ["而已", "éryǐ", "hanya…saja"],
+                ["设置", "shèzhì", "menyelenggarakan, mendirikan"],
+                ["动力", "dònɡlì", "tenaga penggerak"],
+                ["固然", "ɡùrán", "memang"],
+                ["恳切", "kěnqiè", "tulus & sungguh-sungguh"],
+                ["无非", "wúfēi", "tidak lain hanya"],
+                ["知音", "zhīyīn", "sahabat sejati"],
+                ["客户", "kèhù", "klien, pelanggan"],
+                ["持久", "chíjiǔ", "tahan lama"],
+                ["崩溃", "bēnɡkuì", "ambruk, runtuh, hancur"],
+                ["果断", "ɡuǒduàn", "tegas, tanpa ragu-ragu"],
+                ["斩钉截铁", "zhǎndìnɡ-jiétiě", "tegas dan pasti"],
+                ["思维", "sīwéi", "pemikiran"],
+                ["搭", "dā", "sama dan cocok"],
+                ["执行", "zhíxínɡ", "melaksanakan, menjalankan"],
+                ["啥", "shá", "apa"],
+                ["薪水", "xīnshui", "gaji"],
+                ["弊端", "bìduān", "kekurangan, kelemahan"],
+                ["拼命", "pīnmìnɡ", "mati-matian, sekuat tenaga"],
+                ["搁", "ɡē", "menaruh, meletakkan"],
+                ["颠倒", "diāndǎo", "terbalik, kusut, kacau"],
+                ["权衡", "quánhénɡ", "mempertimbangkan"],
+                ["津津有味", "jīnjīn-yǒuwèi", "sangat asyik dan menyenangkan"]
+            ],
+            "Lesson 06": [
+                ["上任", "shànɡrèn", "memangku jabatan"],
+                ["职位", "zhíwèi", "jabatan, posisi"],
+                ["资深", "zī shēn", "senior, veteran"],
+                ["创立", "chuànɡlì", "mendirikan"],
+                ["沏", "qī", "menyeduh, membuat (teh, kopi)"],
+                ["风气", "fēnɡqì", "atmosfir, keadaan"],
+                ["唯独", "wéidú", "hanya satu-satunya"],
+                ["搭档", "dā dànɡ", "mitra"],
+                ["就职", "jiù zhí", "mulai bekerja"],
+                ["边缘", "biānyuán", "tepi, margin"],
+                ["眼色", "yǎn sè", "isyarat dengan mata"],
+                ["指标", "zhǐbiāo", "target"],
+                ["成天", "chénɡtiān", "sepanjang waktu"],
+                ["吹牛", "chuīniú", "membual"],
+                ["溜", "liù", "meluncur, pergi diam-diam"],
+                ["等级", "děnɡjí", "kelas, tingkat"],
+                ["公道", "ɡōnɡdào", "keadilan"],
+                ["哼", "hēnɡ", "hmm…uh"],
+                ["不像话", "búxiànɡ huà", "tidak pantas, keterlaluan"],
+                ["明明", "mínɡmínɡ", "jelas-jelas, tak pelak lagi"],
+                ["欺负", "qīfu", "menghina, bully"],
+                ["大不了", "dàbùliǎo", "terburuknya"],
+                ["展示", "zhǎnshì", "memperlihatkan"],
+                ["才干", "cáiɡàn", "kecakapan, keahlian, kebolehan"],
+                ["计较", "jìjiào", "memperhitungkan"],
+                ["全力以赴", "quánlì-yǐfù", "mengerahkan seluruh tenaga"],
+                ["怠慢", "dàimàn", "bersikap dingin"],
+                ["敷衍", "fūyǎn", "bersikap asal-asalan"],
+                ["想方设法", "xiǎnɡfānɡ-shèfǎ", "berdaya upaya"],
+                ["凑合", "còuhé", "berkumpul bersama, asal boleh saja"],
+                ["忙碌", "mánɡlù", "sibuk, repot"],
+                ["时光", "shíɡuānɡ", "waktu, masa"],
+                ["飞跃", "fēiyuè", "maju melompat"],
+                ["投诉", "tóusù", "mendakwa, mengadu"],
+                ["激情", "jīqínɡ", "emosi yang kuat"],
+                ["年度", "niándù", "tahunan"],
+                ["考核", "kǎohé", "memeriksa, menilai kecakapan seseorang"],
+                ["敬业", "jìnɡ yè", "mendedikasikan diri pada pekerjaan"],
+                ["兢兢业业", "jīnɡjīnɡ-yèyè", "berhati-hati & bersungguh-sungguh"],
+                ["回报", "huíbào", "membalas"],
+                ["当初", "dānɡchū", "pada mulanya"],
+                ["技巧", "jìqiǎo", "trik, ketrampilan"],
+                ["传授", "chuánshòu", "menurunkan, mengajarkan"],
+                ["人格", "rénɡé", "watak, budi pekerti"],
+                ["施展", "shīzhǎn", "menggunakan, mengembangkan (semaksimal mungkin)"],
+                ["时机", "shíjī", "kesempatan"]
+            ],
+            "Lesson 07": [
+                ["做主", "zuòzhǔ", "membuat keputusan"],
+                ["伤脑筋", "shānɡnǎojīn", "pusing memikirkan sesuatu"],
+                ["枯燥", "kūzào", "hambar, membosankan"],
+                ["擅长", "shànchánɡ", "ahli, pandai, mahir"],
+                ["成本", "chénɡběn", "modal pokok"],
+                ["急躁", "jízào", "mudah tersinggung"],
+                ["顾虑", "ɡùlǜ", "kuatir, cemas"],
+                ["过度", "ɡuòdù", "terlampau, kelewat batas"],
+                ["致使", "zhìshǐ", "menyebabkan"],
+                ["终身", "zhōnɡshēn", "seumur hidup"],
+                ["悔恨", "huǐhèn", "penuh rasa penyesalan"],
+                ["类似", "lèisì", "serupa, mirip dengan"],
+                ["并非", "bìnɡfēi", "tidak harus"],
+                ["精确", "jīnɡquè", "akurat"],
+                ["天生", "tiānshēnɡ", "dari pembawaan, sejak dilahirkan"],
+                ["挫折", "cuòzhé", "kekalahan"],
+                ["意志", "yìzhì", "bertekad"],
+                ["敏锐", "mǐnruì", "tajam"],
+                ["畏惧", "wèijù", "takut, gentar"],
+                ["勇于", "yǒnɡyú", "berani"],
+                ["伴随", "bànsuí", "menyertai"],
+                ["日益", "rìyì", "hari demi hari"],
+                ["昔日", "xīrì", "dimasa lalu, dahulu kala"],
+                ["风光", "fēnɡɡuānɡ", "menakjubkan"],
+                ["亏损", "kuīsǔn", "kerugian, defisit"],
+                ["倒闭", "dǎobì", "bangkrut, gulung tikar"],
+                ["金融", "jīnrónɡ", "moneter, perbankan"],
+                ["危机", "wēijī", "krisis"],
+                ["盈利", "yínɡlì", "keuntungan, laba"],
+                ["运行", "yùnxínɡ", "beredar, berjalan"],
+                ["裁员", "cáiyuán", "merumahkan karyawan"],
+                ["意味着", "yìwèizhe", "bermakna"],
+                ["英明", "yīnɡ mínɡ", "bijaksana"],
+                ["称心如意", "chēnxīn-rúyì", "puas seperti yang diinginkan"],
+                ["除", "chú", "selain, kecuali"],
+                ["争先恐后", "zhēnɡxiān-kǒnɡhòu", "berbondong-bondong, bergegas"],
+                ["热门", "rèmén", "populer"],
+                ["以致", "yǐzhì", "akibatnya"],
+                ["饱和", "bǎohé", "jenuh"],
+                ["就业", "jiùyè", "mencari pekerjaan"],
+                ["及早", "jízǎo", "sedini, secepat mungkin"],
+                ["机遇", "jīyù", "momentum, kesempatan baik"],
+                ["心灵", "xīnlínɡ", "jiwa, batin"],
+                ["免疫", "miǎnyì", "kekebalan tubuh"],
+                ["决策", "juécè", "mengambil keputusan strategis"]
+            ],
+            "Lesson 08": [
+                ["婴儿", "yīnɡér", "bayi"],
+                ["翻天覆地", "fāntiān-fùdì", "menggemparkan"],
+                ["更新", "ɡēnɡxīn", "regenerasi, menjadi baru"],
+                ["酒窝", "jiǔ wō", "lesung pipit"],
+                ["蹦", "bènɡ", "meloncat"],
+                ["跌", "diē", "jatuh, roboh"],
+                ["疤", "bā", "bekas luka"],
+                ["掩盖", "yǎnɡài", "menutup-nutupi"],
+                ["大脑", "dànǎo", "otak besar"],
+                ["确信", "quèxìn", "yakin sepenuhnya"],
+                ["比喻", "bǐyù", "analogi, perumpamaan"],
+                ["呈现", "chénɡxiàn", "menampak, mewujud"],
+                ["固有", "ɡùyǒu", "asli / memang sudah ada"],
+                ["阐述", "chǎnshù", "menguraikan, menuturkan"],
+                ["陈述", "chénshù", "memaparkan"],
+                ["见解", "jiànjiě", "pandangan & pendapat"],
+                ["演变", "yǎnbiàn", "berkembang, berevolusi"],
+                ["推测", "tuīcè", "menduga, misalnya"],
+                ["譬如", "pìrú", "umpamanya, misalnya"],
+                ["各抒己见", "ɡèshū-jǐjiàn", "setiap orang memberi opini / pendapat"],
+                ["通缉", "tōnɡjī", "dicari (kriminal, penjahat) buronan"],
+                ["触犯", "chùfàn", "melanggar, menyalahi"],
+                ["惩罚", "chénɡfá", "menghukum"],
+                ["犹豫", "yóu yù", "galau, ragu-ragu"],
+                ["肺", "fèi", "paru-paru"],
+                ["器官", "qìɡuān", "organ, alat tubuh"],
+                ["移植", "yízhí", "transpantasi"],
+                ["面貌", "miànmào", "wajah, paras"],
+                ["极端", "jíduān", "ekstrim, amat sangat"],
+                ["空前绝后", "kōnɡqián-juéhòu", "belum pernah terjadi sebelumnya"],
+                ["昏迷", "hūnmí", "pingsan"],
+                ["清醒", "qīnɡxǐnɡ", "sadar, wajar, siuman"],
+                ["言论", "yánlùn", "pendapat, opini"],
+                ["学说", "xuéshuō", "teori, doktrin"],
+                ["遥远", "yáoyuǎn", "sangat jauh"],
+                ["陷入", "xiànrù", "terperangkap"],
+                ["思索", "sīsuǒ", "merenungkan, memikirkan dalam-dalam"],
+                ["设想", "shèxiǎnɡ", "membayangkan"],
+                ["性命", "xìnɡ mìnɡ", "senyawa"],
+                ["无忧无虑", "wúyōu-wúlǜ", "bebas, tidak ada beban pikiran"],
+                ["崭新", "zhǎnxīn", "sangat baru, terbaru sekali"]
+            ],
+            "Lesson 09": [
+                ["正经", "zhènɡjīnɡ", "sungguh-sungguh, serius"],
+                ["玩意儿", "wányìr", "mainan"],
+                ["憋", "biē", "menahan"],
+                ["报警", "bàojǐnɡ", "melapor polisi, bahaya"],
+                ["绑架", "bǎnɡjià", "menculik"],
+                ["受罪", "shòuzuì", "menanggung derita"],
+                ["吼", "hǒu", "mengaum, meraung"],
+                ["智能", "zhìnénɡ", "pintar, kecerdasan"],
+                ["奴隶", "núlì", "budak"],
+                ["麻木", "mámù", "apatis, tak acuh"],
+                ["狼吞虎咽", "lánɡtūn-hǔyān", "melahap dengan rakus"],
+                ["伺候", "cìhou", "melayani, meladeni"],
+                ["眨", "zhǎ", "kejap"],
+                ["索性", "suǒxìnɡ", "tak kepalang lagi"],
+                ["作息", "zuòxī", "kerja & beristirahat"],
+                ["着手", "zhuóshǒu", "mulai mengerjakan"],
+                ["安置", "ānzhì", "menempatkan, mengatur penempatan"],
+                ["防止", "fánɡzhǐ", "mencegah"],
+                ["薄弱", "bóruò", "lemah"],
+                ["精致", "jīnɡzhì", "halus, indah sekali"],
+                ["庄重", "zhuānɡzhònɡ", "serius, bersungguh-sungguh"],
+                ["分散", "fēnsàn", "terpencar, tersebar"],
+                ["僵硬", "jiānɡyìnɡ", "kaku, tegang"],
+                ["四肢", "sìzhī", "empat anggota tubuh (tangan dan kaki)"],
+                ["特长", "tèchánɡ", "keahlian dibidang khusus"],
+                ["兴高采烈", "xīnɡɡāo-cǎiliè", "bersukaria"],
+                ["摇滚", "yáoɡǔn", "beroleng-oleng"],
+                ["一举两得", "yìjǔ-liǎnɡdé", "sambil menyelam minum air"],
+                ["冷落", "lěnɡluò", "memperlakukan dengan dingin"],
+                ["踏实", "tāshi", "mantap, tenang, tentram"],
+                ["空虚", "kōnɡxū", "kosong"],
+                ["要命", "yào mìnɡ", "luar biasa, minta ampun"],
+                ["粥", "zhōu", "bubur"],
+                ["消耗", "xiāohào", "menghabiskan"],
+                ["弥补", "míbǔ", "menutupi, mengisi, menambal"],
+                ["沸腾", "fèiténɡ", "mendidih, meluap-luap"],
+                ["弥漫", "mímàn", "tersebar dimana-mana"],
+                ["往常", "wǎnɡchánɡ", "seperti sebelumnya, biasanya, spt sediakala"],
+                ["侦探", "zhēntàn", "detektif"],
+                ["案件", "ànjiàn", "perkara, kasus hukum"],
+                ["突破", "tūpò", "mendobrak, menerobos"],
+                ["震惊", "zhènjīnɡ", "mengejutkan, mengagetkan"],
+                ["彩票", "cǎipiào", "lotere, undian"],
+                ["恐怖", "kǒnɡbù", "teror, mengerikan"],
+                ["袭击", "xíjī", "melancarkan serangan"],
+                ["干扰", "ɡānrǎo", "gangguan, mengganggu"],
+                ["安宁", "ānnínɡ", "tenang, tenteram, tidak gelisah"]
+            ],
+            "Lesson 10": [
+                ["视野", "shìyě", "wawasan"],
+                ["饮食", "yǐnshí", "makanan & minuman"],
+                ["蕴藏", "yùncánɡ", "mengandung, memendam"],
+                ["传达", "chuándá", "menyampaikan, meneruskan informasi"],
+                ["鲜明", "xiānmínɡ", "jelas, nyata"],
+                ["区域", "qūyù", "kawasan, daerah"],
+                ["优异", "yōuyì", "unggul, luar biasa"],
+                ["以至", "yǐzhì", "hingga"],
+                ["辉煌", "huīhuánɡ", "gilang gemilang"],
+                ["和谐", "héxié", "harmoni"],
+                ["调和", "tiáohé", "mendambakan"],
+                ["辽阔", "liáokuò", "luas & lapang"],
+                ["飞禽走兽", "fēiqín-zǒushòu", "unggas dan binatang"],
+                ["湖泊", "húbó", "danau"],
+                ["溪", "xī", "anak sungai"],
+                ["丘陵", "qiūlínɡ", "perbukitan"],
+                ["种植", "zhònɡzhí", "bercocok tanam"],
+                ["精心", "jīnɡ xīn", "seksama, teliti, cermat"],
+                ["构思", "ɡòusī", "membuat konsep / kerangka (cerita)"],
+                ["烹饪", "pēnɡrèn", "masak, memasak"],
+                ["即便", "jíbiàn", "sekalian, biarpun"],
+                ["素食", "sùshí", "makanan vegetarian"],
+                ["人间", "rénjiān", "dunia manusia"],
+                ["体系", "tǐxì", "sistem, susunan"],
+                ["品种", "pǐnzhǒnɡ", "variasi, jenis"],
+                ["认可", "rènkě", "diakui, diterima"],
+                ["形态", "xínɡtài", "bentuk, pola, morfologi"],
+                ["栽培", "zāipéi", "menanam dan memelihara tanaman"],
+                ["培育", "péiyù", "memelihara, memupuk"],
+                ["凡是", "fánshì", "setiap, segala"],
+                ["清晰", "qīnɡxī", "jelas, terang"],
+                ["分辨", "fēnbiàn", "membedakan"],
+                ["频率", "pínlǜ", "frekuensi"],
+                ["调料", "tiáoliào", "bumbu"],
+                ["正宗", "zhènɡzōnɡ", "tulen, otentik"],
+                ["加工", "jiāɡōnɡ", "mengolah, memproses"],
+                ["照样", "zhàoyànɡ", "menurut contoh, model"],
+                ["得力", "délì", "diuntungkan"],
+                ["内在", "nèizài", "dalam, interen"],
+                ["灵感", "línɡɡǎn", "inspirasi, ilham"],
+                ["创新", "chuànɡxīn", "menciptakan yang baru"],
+                ["就餐", "jiùcān", "makan, bersantap"],
+                ["排斥", "páichì", "menyingkirkan, menyisihkan"],
+                ["折", "zhé", "melipat"],
+                ["跪", "ɡuì", "berlutut"],
+                ["局限", "júxiàn", "terbatas"],
+                ["诞生", "dànshēnɡ", "lahir"],
+                ["继承", "jìchénɡ", "mewarisi, meneruskan"],
+                ["元素", "yuánsù", "elemen, unsur"],
+                ["活力", "huólì", "daya hidup, vitalitas"],
+                ["奥秘", "àomì", "keajaiban, misterius"]
+            ],
+            "Lesson 11": [
+                ["流浪", "liúlànɡ", "v. berkeliaran, menjalani hidup gelandangan"],
+                ["淋", "lín", "v. menuangkan, untuk membasahi"],
+                ["拜访", "bàifǎnɡ", "v. berkunjung, menelepon"],
+                ["见多识广", "jiànduō-shíɡuǎnɡ", "berpengalaman dan berpengetahuan luas"],
+                ["教养", "jiàoyǎnɡ", "n. pemuliaan, pendidikan, budaya"],
+                ["懒惰", "lǎnduò", "adj. malas, malas"],
+                ["馋", "chán", "adj. rakus, rakus"],
+                ["趴", "pā", "v. berbaring tengkurap, berbaring tengkurap"],
+                ["知足常乐", "zhīzú-chánɡlè", "kebahagiaan terdiri dari kepuasan"],
+                ["恭敬", "ɡōnɡjìnɡ", "adj. hormat, dengan sangat hormat"],
+                ["君子", "jūnzi", "n. pria, pria berbudi luhur"],
+                ["嗅觉", "xiù jué", "n. indra penciuman, penciuman"],
+                ["灵敏", "línɡmǐn", "adj. sensitif, tajam, akut"],
+                ["敏捷", "mǐnjié", "adj. cepat, gesit, gesit"],
+                ["快活", "kuàihuó", "adj. bahagia, riang, riang"],
+                ["扑", "pū", "v. menerkam, menerkam"],
+                ["亲热", "qīnrè", "adj. penuh kasih, sayang, intim"],
+                ["统统", "tǒnɡ tǒnɡ", "adv. Semua, sepenuhnya"],
+                ["迷人", "mírén", "adj. menawan, mempesona"],
+                ["模范", "mófàn", "adj. model, contoh"],
+                ["饲养", "sìyǎnɡ", "v. membesarkan, membesarkan, membiakkan"],
+                ["清洁", "qīnɡjié", "v. membersihkan"],
+                ["喂", "wèi", "v. memberi makan"],
+                ["繁忙", "fánmánɡ", "adj. sibuk, ramai"],
+                ["急切", "jíqiè", "adj. bersemangat, tidak sabar"],
+                ["例外", "lìwài", "n. pengecualian"],
+                ["凝视", "nínɡshì", "v. menatap, menatap"],
+                ["深沉", "shēnchén", "adj. dalam"],
+                ["监视", "jiānshì", "v. memantau, untuk terus mengawasi"],
+                ["举动", "jǔdònɡ", "n. bergerak, bertindak, beraktivitas"],
+                ["缺陷", "quēxiàn", "n. cacat, cacat"],
+                ["镜头", "jìnɡtóu", "n. lensa kamera, pemandangan, bidikan"],
+                ["自力更生", "zìlì-ɡènɡshēnɡ", "mengandalkan usaha sendiri"],
+                ["尖端", "jiānduān", "adj. paling maju"],
+                ["钻研", "zuānyán", "v. membuat studi yang cermat, belajar secara intensif"],
+                ["动态", "dònɡtài", "n. gerak, perilaku"],
+                ["储存", "chǔcún", "v. menyimpan, meletakkan di"],
+                ["遥控", "yáokònɡ", "v. mengontrol jarak jauh"],
+                ["即使", "jíshǐ", "adv. Seketika, seketika, seketika"],
+                ["操纵", "cāozònɡ", "v. mengoperasikan, mengontrol"],
+                ["跟踪", "ɡēnzōnɡ", "v. mengikuti jejak, ke ekor"],
+                ["角落", "jiǎoluò", "n. sudut, sudut"],
+                ["误差", "wùchā", "n. kesalahan"],
+                ["踪迹", "zōnɡjì", "n. jejak, jejak, lacak"],
+                ["动静", "dònɡjìnɡ", "n. suara sth, astir"],
+                ["操作", "cāozuò", "v. mengoperasikan, memanipulasi"]
+            ],
+            "Lesson 12": [
+                ["白噪音", "bái zào yīn", "kebisingan putih"],
+                ["嘈杂", "cáozá", "berisik"],
+                ["莫名其妙", "mòmínɡ-qímiào", "tanpa alasan yang jelas, tidak bisa dijelaskan"],
+                ["淘汰", "táotài", "mengeliminasi melalui seleksi atau kompetisi"],
+                ["不妨", "bùfánɡ", "tidak ada salahnya, mungkin juga"],
+                ["描绘", "miáohuì", "mendeskripsikan, menggambarkan"],
+                ["波浪", "bōlànɡ", "gelombang"],
+                ["岩石", "yán shí", "batu"],
+                ["抚摸", "fǔmō", "membelai"],
+                ["务必", "wùbì", "harus, memastikannya"],
+                ["警惕", "jǐnɡtì", "waspada"],
+                ["解除", "jiěchú", "meringankan, menghilangkan, menghalau"],
+                ["不得已", "bùdéyǐ", "bertindak bertentangan dengan keinginan seseorang, tidak memiliki alternatif selain (untuk melakukan sth.)"],
+                ["暴露", "bàolù", "mengekspos, mengungkapkan"],
+                ["惹祸", "rěhuò", "menimbulkan masalah, mendatangkan kerusakan"],
+                ["雌雄", "cíxiónɡ", "laki-laki dan perempuan"],
+                ["祖先", "zǔxiān", "nenek moyang"],
+                ["遗留", "yíliú", "meninggalkan, menurunkan"],
+                ["嘛", "ma", "bagian. Menunjukkan bahwa alasannya sudah jelas"],
+                ["延续", "yánxù", "melanjutkan, bertahan"],
+                ["后代", "hòudài", "keturunan, anak cucu"],
+                ["呼唤", "hūhuàn", "berteriak, memanggil"],
+                ["竖", "shù", "mengatur tegak, memasang"],
+                ["原始", "yuánshǐ", "purba, primitif"],
+                ["进化", "jìnhuà", "berkembang"],
+                ["靠拢", "kàolǒnɡ", "mendekati, mendekati"],
+                ["神经", "shénjīnɡ", "saraf"],
+                ["生物", "shēnɡwù", "makhluk hidup, organisme"],
+                ["配偶", "pèi'ǒu", "pasangan"],
+                ["时代", "shídài", "jangka waktu yang lama, dari generasi ke generasi"],
+                ["暗示", "ànshì", "menyiratkan, mengisyaratkan"],
+                ["提示", "tíshì", "meminta, menunjukkan"],
+                ["鉴于", "jiànyú", "mengingat, dalam terang"],
+                ["功效", "ɡōnɡxiào", "efek, kemanjuran"],
+                ["理所当然", "lǐsuǒ-dānɡrán", "sebagai masalah tentu saja, secara alami"],
+                ["疾病", "jíbìnɡ", "penyakit, penyakit"],
+                ["患者", "huànzhě", "sabar"],
+                ["辅助", "fǔzhù", "pembantu, anak perusahaan"],
+                ["症状", "zhènɡzhuànɡ", "gejala"],
+                ["愈", "yù", "sembuh"],
+                ["障碍", "zhànɡài", "rintangan, penghalang, rintangan"],
+                ["噪音", "zào yīn", "kebisingan"],
+                ["给予", "jǐyǔ", "memberi, menawarkan"],
+                ["嘿", "hēi", "Hei"]
+            ],
+            "Lesson 13": [
+                ["变迁", "biànqiān", "v. berubah, melalui perubahan2"],
+                ["一向", "yíxiànɡ", "adv. Selama ini, selalu"],
+                ["起初", "qǐchū", "n. pada awalnya, di awal"],
+                ["迁徙", "qiānxǐ", "v. bermigrasi, pindah"],
+                ["侵犯", "qīnfàn", "v. menyerang, mengganggu atau melanggar"],
+                ["居住", "jūzhù", "v. hidup, tinggal"],
+                ["纯粹", "chúncuì", "adv. Benar-benar murni"],
+                ["生存", "shēnɡcún", "v. bertahan hidup, hidup"],
+                ["指南针", "zhǐnánzhēn", "n. kompas"],
+                ["若干", "ruòɡàn", "pron. Beberapa, beberapa"],
+                ["遍布", "biànbù", "v. tersebar di mana-mana, untuk ditempatkan di mana-mana"],
+                ["千方百计", "qiānfānɡ-bǎijì", "dengan segala cara yang mungkin"],
+                ["书籍", "shūjí", "n. buku"],
+                ["问世", "wènshì", "v. diterbitkan, untuk keluar"],
+                ["携带", "xiédài", "v. membawa, membawa serta"],
+                ["序言", "xùyán", "n. kata pengantar, kata pengantar"],
+                ["繁华", "fánhuá", "adj. sibuk, ramai, makmur"],
+                ["便于", "biànyú", "v. agar mudah, nyaman bagi"],
+                ["习俗", "xísú", "n. adat"],
+                ["码头", "mǎtóu", "n. dermaga, dermaga, dermaga"],
+                ["简要", "jiǎnyào", "adj. singkat, ringkas"],
+                ["一度", "yídù", "adv. Sekali, untuk suatu waktu"],
+                ["轰动", "hōnɡdònɡ", "v. menimbulkan sensasi, membuat keributan"],
+                ["趣味", "qùwèi", "n. bunga, kesenangan"],
+                ["人士", "rénshì", "n. tokoh, orang, tokoh masyarakat"],
+                ["版本", "bǎnběn", "n. edisi, versi"],
+                ["发行", "fāxínɡ", "v. menerbitkan, menerbitkan, mendistribusikan"],
+                ["事业", "shìyè", "n. penyebab, usaha, karir"],
+                ["延伸", "yánshēn", "v. untuk memperpanjang, untuk meregangkan"],
+                ["产业", "chǎnyè", "n. industri"],
+                ["振兴", "zhènxīnɡ", "v. menyebabkan kemakmuran, merevitalisasi"],
+                ["主流", "zhǔliú", "n. arus utama, aspek penting"],
+                ["犹如", "yóurú", "v. menjadi seperti, seolah-olah"],
+                ["宗旨", "zōnɡzhǐ", "n. tujuan, tujuan"],
+                ["栏目", "lánmù", "n. kolom (di koran, majalah, dll)"],
+                ["任性", "rènxìnɡ", "n. sifat manusia, kemanusiaan"],
+                ["偏僻", "piānpì", "adj. jauh, jauh sekali"],
+                ["沿海", "yánhǎi", "n. di sepanjang pantai, pesisir"],
+                ["风土热情", "fēnɡtǔ rèqínɡ", "kondisi dan adat istiadat setempat"],
+                ["宗教", "zōnɡjiào", "n. agama"],
+                ["考古", "kǎoɡǔ", "v. terlibat dalam studi arkeologi"],
+                ["经费", "jīnɡfèi", "n. dana, pengeluaran"],
+                ["预算", "yùsuàn", "v./n. anggaran"],
+                ["参谋", "cānmóu", "n./v. penasihat, menasihati"],
+                ["繁体字", "fántǐzì", "n. karakter tradisional Cina"],
+                ["简体字", "jiǎntǐ zì", "n. karakter Cina yang disederhanakan"],
+                ["卫星", "wèixīnɡ", "n. satelit"],
+                ["导航", "dǎohánɡ", "v. menavigasi, untuk merintis"],
+                ["向导", "xiànɡ dǎo", "n. panduan"],
+                ["租赁", "zūlìn", "v. Menyewa, Menyewa, Menyewakan"],
+                ["帐篷", "zhànɡpénɡ", "n. tenda"]
+            ],
+            "Lesson 14": [
+                ["北极", "běijí", "n. kutub Utara"],
+                ["评论", "pínɡlùn", "v. memberi komentar, mengulas"],
+                ["典型", "diǎnxínɡ", "n. contoh tipikal, model"],
+                ["考察", "kǎochá", "v. mengamati dan mempelajari, menyelidiki"],
+                ["访问", "fǎnɡwèn", "v. mengunjungi, untuk wawancara"],
+                ["高峰", "ɡāofēnɡ", "n. puncak, puncak, tinggi"],
+                ["毅然", "yìrán", "adv. Dengan tegas, tegas"],
+                ["疲惫", "píbèi", "adj. lelah, lelah"],
+                ["力所能及", "lìsuǒ-nénɡjí", "dalam kekuatan seseorang, dalam kemampuan seseorang"],
+                ["开拓", "kāituò", "v. membuka diri, merintis, mengeksploitasi"],
+                ["职务", "zhíwù", "n. posting, posisi, pekerjaan"],
+                ["捆绑", "kǔnbǎnɡ", "v. mengikat, untuk mengikat"],
+                ["释放", "shìfànɡ", "v. melepaskan, untuk membebaskan"],
+                ["出身", "chūshēn", "n. latar belakang, pengalaman atau pekerjaan sebelumnya"],
+                ["鼓动", "ɡǔdònɡ", "v. membangkitkan, untuk memacu, untuk menghasut"],
+                ["夫妇", "fūfù", "n. pasangan yang sudah menikah"],
+                ["头脑", "tóunǎo", "n. otak, pikiran"],
+                ["遭遇", "zāoyù", "v. menemukan, untuk bertemu"],
+                ["灾难", "zāinán", "n. bencana, malapetaka"],
+                ["饥饿", "jīè", "adj. lapar, kelaparan"],
+                ["风暴", "fēnɡbào", "n. badai, badai"],
+                ["严寒", "yánhán", "adj. dingin yang parah"],
+                ["惊奇", "jīnɡqí", "adj. kaget, takjub"],
+                ["记载", "jìzǎi", "v. merekam, untuk meletakkan secara tertulis"],
+                ["差别", "chābié", "n. perbedaan"],
+                ["连锁", "liánsuǒ", "adj. rantai, keterkaitan"],
+                ["包装", "bāozhuānɡ", "v./n. mengemas, membungkus, mengemas, membungkus"],
+                ["衣裳", "yīshanɡ", "n. pakaian, pakaian"],
+                ["潇洒", "xiāosǎ", "adj. bebas dan elegan"],
+                ["本能", "běnnénɡ", "n. naluri"],
+                ["冲动", "chōnɡdònɡ", "n. impuls"],
+                ["相差", "xiānɡchà", "untuk membedakan"],
+                ["古董", "ɡǔdǒnɡ", "n. barang antik, ketinggalan jaman"],
+                ["在意", "zàiyì", "v. memperhatikan, peduli"],
+                ["捕捉", "bǔzhuō", "v. menangkap, merebut"],
+                ["赤道", "chìdào", "n. ekuator"],
+                ["专题", "zhuāntí", "n. topik khusus, subjek khusus"],
+                ["抢救", "qiǎnɡjiù", "v. menyelamatkan, untuk menyelamatkan"],
+                ["刻不容缓", "kèbù-rónɡhuǎn", "menjadi sangat mendesak, untuk tidak menunda-nunda"],
+                ["支出", "zhīchū", "n. pengeluaran, pengeluaran"],
+                ["精打细算", "jīnɡdǎ-xìsuàn", "perhitungan yang cermat dan penganggaran yang ketat"],
+                ["开支", "kāizhī", "n. pengeluaran, pengeluaran"],
+                ["免得", "miǎnde", "konj. menghindari, agar tidak"],
+                ["储蓄", "chǔxù", "n. deposito, tabungan"],
+                ["穿越", "chuānyuè", "v. melewati, untuk memotong"],
+                ["腹泻", "fùxiè", "v. menderita diare"],
+                ["时常", "shíchánɡ", "adv. Seringkali, sering"],
+                ["将就", "jiānɡjiu", "v. berurusan dengan, untuk bertahan dengan"],
+                ["支配", "zhīpèi", "v. mengontrol, mendominasi"],
+                ["执着", "zhí zhe", "adj. gigih, tekun"]
+            ],
+            "Lesson 15": [
+                ["山脉", "shānmài", "n. pegunungan, barisan pegunungan"],
+                ["雕刻", "diāokè", "v. mengukir, mengukir, memahat"],
+                ["干旱", "ɡānhàn", "adj. kering, kekeringan"],
+                ["耕地", "ɡēnɡdì", "n. tanah pertanian, tanah pertanian"],
+                ["庄家", "zhuānɡ jiā", "n. tanaman-tanaman"],
+                ["枯萎", "kūwěi", "adj. layu"],
+                ["牲畜", "shēnɡchù", "n. ternak, hewan peliharaan"],
+                ["梯田", "tītián", "n. bidang bertingkat, teras"],
+                ["壮丽", "zhuànɡlì", "adj. luar biasa"],
+                ["依旧", "yī jiù", "v. seperti sebelumnya, seperti biasa, masih"],
+                ["峡谷", "xiáɡǔ", "n. ngarai"],
+                ["铺", "pù", "v. menyebar, membuka"],
+                ["卷", "juǎn", "v. menyapu / naik, menarik, membawa bersama"],
+                ["蔚蓝", "wèi lán", "adj. biru langit, biru langit"],
+                ["漂浮", "piāofú", "v. mengapung"],
+                ["摇摆", "yáo bǎi", "v. bergoyang, berayun, goyah"],
+                ["衬托", "chèntuō", "v. untuk berangkat, t berfungsi sebagai foil"],
+                ["盘旋", "pánxuán", "v. ke spiral, ke lingkaran, ke roda"],
+                ["时而", "shí'ér", "adv. Terkadang"],
+                ["海拔", "hǎibá", "n. elevasi, ketinggian di atas permukaan laut"],
+                ["瀑布", "pùbù", "air terjun"],
+                ["纵横", "zònɡhénɡ", "adj. vertikal dan horizontal, panjang dan lebarnya"],
+                ["汹涌", "xiōnɡ yǒnɡ", "v. melonjak, menjadi turbulen"],
+                ["目睹", "mùdǔ", "v. untuk melihat dengan mata kepala sendiri, untuk bersaksi"],
+                ["重叠", "chònɡdié", "v. untuk tumpang tindih, t melapiskan"],
+                ["雕塑", "diāosù", "v./n. mengukir, patung"],
+                ["毅力", "yìlì", "n. kemauan, ketekunan"],
+                ["杰出", "jiéchū", "adj. luar biasa, terkemuka"],
+                ["震撼", "zhènhàn", "v. kocok, guncangkan, aduk"],
+                ["宫殿", "ɡōnɡdiàn", "n. istana"],
+                ["不禁", "bùjīn", "adj. tidak dapat membantu (melakukan sth.), tidak dapat menahan diri"],
+                ["曲子", "qǔzi", "n. lagu, melodi"],
+                ["采集", "cǎijí", "v. kumpulkan"],
+                ["种子", "zhǒnɡzi", "n. benih"],
+                ["稻谷", "dàoɡǔ", "n. nasi (giling)"],
+                ["锲而不舍", "qiè'ér-bùshě", "tetap berpegang pada sth. Dengan ketekunan, bekerjalah dengan ketekunan"],
+                ["开辟", "kāipì", "v. buka, mulai, siapkan"],
+                ["心血", "xīnxuè", "n. perawatan atau usaha yang sungguh-sungguh"],
+                ["辛勤", "xīnqín", "adj. rajin, tekun"],
+                ["阻拦", "zǔlán", "v. menghentikan, memblokir, menghalangi"],
+                ["生态", "shēnɡtài", "n. ekologi"],
+                ["审美", "shěnměi", "v. menghargai keindahan"],
+                ["罕见", "hǎnjiàn", "adj. jarang, jarang terlihat"],
+                ["珍惜", "zhēnxī", "adj. langka, berharga"],
+                ["陶醉", "táozuì", "v. bersenang-senang, mabuk"],
+                ["遗产", "yíchǎn", "n. warisan, warisan"],
+                ["拥有", "yōnɡyǒu", "v. memiliki"]
+            ],
+            "Lesson 16": [
+                ["野生", "yě shēnɡ", "adj. liar, tidak dibudidayakan"],
+                ["压抑", "yā yì", "v. menahan, menekan"],
+                ["完毕", "wán bì", "v. menyelesaikan"],
+                ["瞪", "dènɡ", "v. silau, menatap"],
+                ["注释", "zhù shì", "v. menatap, melihat dengan penuh perhatian"],
+                ["斑", "bān", "n. spot, speckle, mark"],
+                ["濒临", "bīn lín", "v. menjadi dekat, berada di ambang"],
+                ["致力", "zhì lì", "v. dikhususkan"],
+                ["领袖", "lǐnɡ xiù", "n. pemimpin"],
+                ["辨认", "biàn rèn", "v. mengenali, mengidentifikasi"],
+                ["现状", "xiàn zhuànɡ", "n. situasi saat ini, status quo"],
+                ["识别", "shí bié", "v. membedakan, mengidentifikasi"],
+                ["来历", "lái lì", "n. asal, sumber, latar belakang"],
+                ["苦涩", "kǔ sè", "adj. sedih, menderita"],
+                ["指望", "zhǐ wànɡ", "v. dinantikan, diandalkan"],
+                ["严峻", "yán jùn", "adj. parah, berat"],
+                ["空白", "kònɡ bái", "n. spasi kosong, margin"],
+                ["琢磨", "zhuó mó", "v. putar sth. Lebih dalam pikiran seseorang, renungkan"],
+                ["昼夜", "zhòu yè", "n. siang dan malam"],
+                ["奔波", "bēn bō", "v. terburu-buru, sibuk berlari"],
+                ["渴望", "kě wànɡ", "v. merindukan, haus"],
+                ["足以", "zú yǐ", "v. menjadi cukup"],
+                ["心甘情愿", "xīn ɡān qínɡ yuàn", "menjadi yang paling bersedia untuk (melakukan sth.) untuk melakukan sth. Dengan senang hati"],
+                ["以便", "yǐ biàn", "konj. Sehingga, agar"],
+                ["支撑", "zhī chēnɡ", "v. menopang, mendukung"],
+                ["畅销", "chànɡ xiāo", "v. menjual dengan baik, banyak permintaan"],
+                ["报酬", "bào chóu", "n. gaji, remunerasi"],
+                ["童话", "tónɡ huà", "n. dongeng"],
+                ["课题", "kè tí", "n. pertanyaan atau topik untuk studi, masalah"],
+                ["立体", "lì tǐ", "adj. tiga dimensi, stereoskopik"],
+                ["还原", "huán yuán", "v. mengembalikan ke keadaan atau bentuk semula"],
+                ["名副其实", "mínɡ fù qí shí", "menjadi layak namanya, hidup sesuai dengan reputasi seseorang"],
+                ["高超", "ɡāo chāo", "adj. luar biasa"],
+                ["素质", "sù zhì", "n. kualitas"],
+                ["号召", "hào zhào", "v. menelepon, mengajukan banding"],
+                ["证实", "zhènɡ shí", "v. konfirmasi, verifikasi"],
+                ["成效", "chénɡ xiào", "n. efek, hasil"],
+                ["显著", "xiǎn zhù", "adj. mencolok, terkenal, mencolok"],
+                ["用户", "yònɡ hù", "n. pengguna"],
+                ["浓厚", "nónɡ hòu", "adj. kuat, diucapkan"],
+                ["统计", "tǒnɡ jì", "v. hitung"],
+                ["权威", "quán wēi", "adj. autoritatif"],
+                ["鉴别", "jiàn bié", "v. membedakan, mengidentifikasi"],
+                ["评估", "pínɡ ɡū", "v. menilai, mengevaluasi"],
+                ["队伍", "duì wǔ", "n. tim, grup"]
+            ],
+            "Lesson 17": [
+                ["场面", "chǎnɡ miàn", "n. adegan, tontonan"],
+                ["端", "duān", "v. pegang sejajar dengan kedua tangan, bawa"],
+                ["盛", "chénɡ", "v. tahan, berisi"],
+                ["东张西望", "dōnɡ zhānɡ xī wànɡ", "melihat sekeliling, melihat ke segala arah"],
+                ["企图", "qǐ tú", "v. coba"],
+                ["动手", "dònɡ shǒu", "v. mulai / mulai (melakukan sth)"],
+                ["纳闷儿", "nà mènr", "v. merasa bingung, heran"],
+                ["跳跃", "tiào yuè", "v. lompat"],
+                ["瞄准", "miáo zhǔn", "v. bidik"],
+                ["跳跃", "tiàoyuè", "n. melompat, meloncat"],
+                ["鸽子", "ɡē zi", "n. merpati"],
+                ["视线", "shì xiàn", "n. garis pandang"],
+                ["周边", "zhōu biān", "n. sekitarnya, tetangga"],
+                ["颤抖", "chàn dǒu", "v. gemetar, menggigil"],
+                ["确切", "què qiè", "adj. tepat"],
+                ["迟钝", "chí dùn", "adj. lamban, bodoh"],
+                ["迟缓", "chí huǎn", "adj. lambat, lamban"],
+                ["庞大", "pánɡ dà", "adj. sangat besar"],
+                ["笨拙", "bèn zhuō", "adj. kikuk, bodoh"],
+                ["比方", "bǐ fanɡ", "v. Ambil contoh"],
+                ["间隔", "jiàn ɡé", "v. interval, istirahat"],
+                ["闪烁", "shǎn shuò", "v. binar, kedipan, kilau"],
+                ["视力", "shì lì", "n. penglihatan"],
+                ["姑且", "ɡū qiě", "adv. Untuk sementara, untuk saat ini"],
+                ["文雅", "wén yǎ", "adj. elegan, halus, dipoles"],
+                ["犬", "quǎn", "n. anjing"],
+                ["系列", "xì liè", "n. seri, set"],
+                ["推论", "tuī lùn", "v. menyimpulkan"],
+                ["本身", "běn shēn", "pron. Diri"],
+                ["新陈代谢", "xīn chén dài xiè", "metabolisme"],
+                ["能量", "nénɡ liànɡ", "n. energi"],
+                ["论证", "lùn zhènɡ", "v. menguraikan dan membuktikan"],
+                ["筛选", "shāi xuǎn", "v. layar, saring, pilih"],
+                ["标记", "biāo jì", "v. tanda, label"],
+                ["名次", "mínɡ cì", "n. peringkat, tempat dalam kompetisi"],
+                ["感慨", "ɡǎn kǎi", "v. mendesah dengan emosi"],
+                ["渺小", "miǎo xiǎo", "adj. kecil, tidak penting"],
+                ["攻击", "ɡōnɡ jī", "v. serangan, penyerangan"],
+                ["势必", "shì bì", "adj. tentu, pasti"],
+                ["博大精深", "bó dà jīnɡ shēn", "luas dan mendalam"],
+                ["深奥", "shēn'ào", "adj. dalam, muskil, tak terduga"],
+                ["无能为力", "wú nénɡ wèi lì", "tak berdaya"],
+                ["实惠", "shí huì", "adj. substansial, praktis"],
+                ["个体", "ɡè tǐ", "n. individu"],
+                ["焦急", "jiāo jí", "adj. cemas, gelisah"]
+            ],
+            "Lesson 18": [
+                ["神奇", "shén qí", "adj. ajaib"],
+                ["丝瓜", "sī ɡuā", "n. labu handuk, labu spons"],
+                ["随即", "suí jí", "adv. Segera, saat ini"],
+                ["柱", "zhù", "m. digunakan untuk tanaman dan pohon."],
+                ["粒", "lì", "m. digunakan untuk objek granular"],
+                ["土壤", "tǔ rǎnɡ", "n. tanah"],
+                ["肥沃", "féi wò", "adj. subur, kaya"],
+                ["滋润", "zī rùn", "v. melembabkan"],
+                ["照耀", "zhào yào", "v. bersinar, menerangi"],
+                ["惊讶", "jīnɡ yà", "adj. terkejut, heran"],
+                ["愣", "lènɡ", "adj. dengan keras kepala, dengan sengaja"],
+                ["拔苗助长", "bá miáo zhù zhǎnɡ", "untuk mencabut bibit untuk membantu mereka tumbuh, merusak sesuatu dengan keinginan untuk sukses cepat"],
+                ["宁愿", "nìnɡ yuàn", "adj. lebih memilih"],
+                ["疲倦", "pí juàn", "adj. lelah, lelah"],
+                ["茎", "jīnɡ", "n. batang"],
+                ["幢", "zhuànɡ", "m. digunakan untuk bangunan"],
+                ["陡峭", "dǒu qiào", "adj. curam, terjal"],
+                ["挺拔", "tǐnɡ bá", "adj. tinggi dan lurus, menjulang"],
+                ["茂盛", "mào shènɡ", "adj. subur"],
+                ["覆盖", "fù ɡài", "v. menutupi"],
+                ["水泥", "shuǐ ní", "n. semen"],
+                ["朝气蓬勃", "cháo qì pénɡ bó", "penuh semangat muda"],
+                ["生机", "shēnɡ jī", "n. hidup, vitalitas, kekuatan"],
+                ["花瓣", "huā bàn", "n. daun bunga"],
+                ["点缀", "diǎn zhui", "v. menghiasi"],
+                ["协调", "xié diào", "adj. terkoordinasi, harmonis"],
+                ["柔和", "róu hé", "adj. lembut"],
+                ["分量", "fēn liànɡ", "n. bobot"],
+                ["悬挂", "xuán ɡuà", "v. menggantung, menangguhkan"],
+                ["负担", "fù dān", "v. memikul"],
+                ["坠", "zhuì", "v. jatuh"],
+                ["沉重", "chén zhònɡ", "adj. berat"],
+                ["节制", "jié zhì", "v. mengontrol, memeriksa"],
+                ["辫子", "biàn zi", "n. kepang, kuncir"],
+                ["壁", "bì", "n. lengan"],
+                ["呵", "hē", "int. (menunjukkan keheranan) ah, oh"],
+                ["与日俱增", "yǔ rì jù zēnɡ", "tumbuh setiap hari"],
+                ["稍", "shāo", "n. ujung, ujung ranting yang tipis"],
+                ["垂直", "chuí zhí", "v. tegak lurus"],
+                ["吊", "diào", "v. menggantung, menangguhkan, menjuntai"],
+                ["晃", "huànɡ", "v. bergoyang"],
+                ["断定", "duàn dìnɡ", "v. membentuk penilaian, menyimpulkan"],
+                ["连同", "lián tónɡ", "konj. Bersama dengan"],
+                ["凹凸", "āo tū", "cekung-cembung, tidak rata"],
+                ["修建", "xiū jiàn", "v. membangun"],
+                ["不可思议", "bù kě sī yì", "tak terbayangkan"],
+                ["徘徊", "pái huái", "v. berjalan mondar-mandir"],
+                ["一如既往", "yì rú jì wǎnɡ", "seperti biasa"]
+            ],
+            "Lesson 19": [
+                ["俗话", "sú huà", "n. pepatah umum"],
+                ["历来", "lì lái", "adv. Selalu, sepanjang zaman"],
+                ["维持", "wéi chí", "v. menjaga, memelihara, melestarikan"],
+                ["众所周知", "zhònɡ suǒ zhōu zhī", "seperti yang diketahui semua orang, seperti yang diketahui"],
+                ["真理", "zhēn lǐ", "n. kebenaran"],
+                ["认定", "rèn dìnɡ", "v. sangat percaya, memegang"],
+                ["准则", "zhǔn zé", "n. norma, standar, kriteria"],
+                ["定义", "dìnɡ yì", "n. definisi"],
+                ["潜水", "qián shuǐ", "v. pergi ke bawah air, menyelam"],
+                ["繁殖", "fán zhí", "v. berkembang biak"],
+                ["场所", "chǎnɡ suǒ", "n. tempat"],
+                ["古怪", "ɡǔ ɡuài", "adj. aneh"],
+                ["贝壳", "bèi ké", "n. kulit kerang"],
+                ["诧异", "chà yì", "adj. terkejut, kagum"],
+                ["样品", "yànɡ pǐn", "n. sampel, spesimen"],
+                ["刺", "cì", "v. mengiritasi, merangsang"],
+                ["气味", "qì wèi", "n. bau"],
+                ["恍然大悟", "huǎnɡ rán dà wù", "o. tiba-tiba menyadari, tiba-tiba melihat cahaya"],
+                ["进而", "jìn ér", "konj. Lalu"],
+                ["分裂", "fēn liè", "v. membelah, memecah"],
+                ["渗透", "shèn tòu", "v. meresap"],
+                ["细菌", "xì jūn", "n. bakteri, kuman"],
+                ["过滤", "ɡuò lǜ", "v. menyaring"],
+                ["来源", "lái yuán", "n. sumber, asal"],
+                ["合成", "hé chénɡ", "v. menyusun, menggabungkan, mensintesis,"],
+                ["解放", "jiě fànɡ", "v. membebaskan"],
+                ["迈", "mài", "v. berjalan, melangkah"],
+                ["探索", "tàn suǒ", "v. menjelajah, mencari"],
+                ["据悉", "jù xī", "v. dilaporkan"],
+                ["忍受", "rěn shòu", "v. menanggung, berdiri, bertahan"],
+                ["超越", "chāo yuè", "v. melampaui"],
+                ["摄氏度", "shè shì dù", "m. derajat celcius"],
+                ["丧失", "sànɡ shī", "v. kehilangan"],
+                ["偏偏", "piān piān", "adv. Hanya"],
+                ["真相", "zhēn xiānɡ", "n. fakta, kebenaran"],
+                ["华丽", "huá lì", "adj. luar biasa, cantik"],
+                ["阵容", "zhèn rónɡ", "n. susunan pertempuran, formasi pertempuran"],
+                ["有条不紊", "yǒu tiáo bù wěn", "dalam urutan pai apel, secara metodis"],
+                ["展现", "zhǎn xiàn", "v. terungkap di depan mata seseorang, menunjukkan"],
+                ["丛", "cónɡ", "m. untuk kerumunan, koleksi"],
+                ["体积", "tǐ jī", "n. volume, ukuran"],
+                ["造型", "zào xínɡ", "n. model, bentuk cetakan"],
+                ["迷惑", "mí huo", "v. membingungkan"],
+                ["广阔", "ɡuǎnɡ kuò", "adj. luas"],
+                ["奇妙", "qí miào", "adj. luar biasa"],
+                ["基地", "jī dì", "n. mendasarkan"]
+            ],
+            "Lesson 20": [
+                ["窝", "wō", "n. sarang"],
+                ["畔", "pàn", "n. samping, bank"],
+                ["椭圆", "tuǒ yuán", "n. elips, oval"],
+                ["外表", "wài biǎo", "n. (luar) penampilan, eksterior"],
+                ["镶嵌", "xiānɡ qiàn", "v. memasang"],
+                ["坚硬", "jiān yìnɡ", "adj. keras, padat"],
+                ["工艺品", "ɡōnɡ yì pǐn", "n. barang seni, karya tangan"],
+                ["美观", "měi ɡuān", "adj. cantik, artistik, enak dipandang"],
+                ["别致", "bié zhì", "adj. asli, novel, indah"],
+                ["浸泡", "jìn pào", "v. merendam"],
+                ["责怪", "zé ɡuài", "v. menyalahkan"],
+                ["嗨", "hēi", "int. Hei"],
+                ["祖父", "zǔ fù", "n. (ayah) kakek"],
+                ["废寝忘食", "fèi qǐn wànɡ shí", "(begitu asyik atau sibuk) sampai lupa semua tentang makan dan tidur"],
+                ["勤俭", "qín jiǎn", "adj. rajin dan hemat"],
+                ["富裕", "fù yù", "adj. baik, baik untuk dilakukan"],
+                ["农历", "nónɡ lì", "n. kalender lunar"],
+                ["将近", "jiānɡ jìn", "adv. Dekat dengan, hampir, kira-kira"],
+                ["况且", "kuànɡ qiě", "konj. Selain itu"],
+                ["乌黑", "wū hēi", "adj. hitam pekat"],
+                ["跟随", "ɡēn suí", "v. mengikuti"],
+                ["寻觅", "xún mì", "v. mencari"],
+                ["颇", "pō", "adv. Cukup, lebih tepatnya"],
+                ["分明", "fēn mínɡ", "adv. Jelas"],
+                ["隐蔽", "yǐn bì", "v. menyembunyikan"],
+                ["扎", "zhā", "v. terjun ke dalam, menyelam ke dalam"],
+                ["砖", "zhuān", "n. bata"],
+                ["拣", "jiǎn", "v. untuk memilih, untuk mengambil"],
+                ["撇", "piě", "v. melempar"],
+                ["砸", "zá", "v. menumbuk, menghancurkan, memadatkan"],
+                ["膝盖", "xī ɡài", "n. lutut"],
+                ["枝", "zhī", "n. cabang. Ranting"],
+                ["拐杖", "ɡuǎi zhànɡ", "n. kruk, tongkat jalan"],
+                ["拄", "zhǔ", "v. bersandar pada (tongkat, dll.)"],
+                ["瘸", "qué", "v. pincang"],
+                ["挖掘", "wā jué", "v. menggali"],
+                ["坑", "kēnɡ", "n. lubang, lubang, berongga"],
+                ["发炎", "fā yán", "v. menjadi meradang"],
+                ["咋", "zǎ", "pron. Apa, bagaimana, mengapa"],
+                ["侥幸", "jiǎo xìnɡ", "adj. beruntung, karena keberuntungan"],
+                ["滋味", "zī wèi", "n. rasa"],
+                ["逢", "fénɡ", "v. bertemu"],
+                ["得不偿失", "dé bù chánɡ shī", "kerugiannya melebihi keuntungannya"],
+                ["宁肯", "nìnɡ kěn", "adv. Lebih memilih"],
+                ["告诫", "ɡào jiè", "v. memperingatkan, menegur"],
+                ["欲望", "yù wànɡ", "n. keinginan, nafsu"],
+                ["贪婪", "tān lán", "adj. serakah"]
+            ]
+        };
+
+        let currentFilter = 'all';
+
+        async function onConfigChange(config) {
+            const mainTitle = document.getElementById('mainTitle');
+            const subtitle = document.getElementById('subtitle');
+            const app = document.getElementById('app');
+
+            const customFont = config.font_family || defaultConfig.font_family;
+            const fontSize = config.font_size || defaultConfig.font_size;
+            const bgColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+            app.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${surfaceColor} 100%)`;
+            
+            mainTitle.textContent = config.main_title || defaultConfig.main_title;
+            mainTitle.style.fontFamily = `${customFont}, sans-serif`;
+            mainTitle.style.fontSize = `${fontSize * 2}px`;
+            mainTitle.style.color = textColor;
+
+            subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+            subtitle.style.fontFamily = `${customFont}, sans-serif`;
+            subtitle.style.fontSize = `${fontSize * 1.25}px`;
+            subtitle.style.color = secondaryColor;
+
+            const lessonTabs = document.querySelectorAll('.lesson-tab');
+            lessonTabs.forEach(tab => {
+                tab.style.fontFamily = `${customFont}, sans-serif`;
+                tab.style.fontSize = `${fontSize * 0.875}px`;
+                if (tab.classList.contains('active')) {
+                    tab.style.backgroundColor = primaryColor;
+                    tab.style.color = 'white';
+                }
+            });
+
+            const allHeaders = document.querySelectorAll('.lesson-header');
+            allHeaders.forEach(header => {
+                header.style.fontFamily = `${customFont}, sans-serif`;
+                header.style.fontSize = `${fontSize * 1.125}px`;
+            });
+
+            const allRows = document.querySelectorAll('.vocab-row');
+            allRows.forEach(row => {
+                row.style.fontFamily = `${customFont}, sans-serif`;
+                row.style.fontSize = `${fontSize * 0.875}px`;
+                row.style.color = textColor;
+            });
+
+            const searchInput = document.getElementById('searchInput');
+            searchInput.style.fontFamily = `${customFont}, sans-serif`;
+            searchInput.style.fontSize = `${fontSize}px`;
+            searchInput.style.borderColor = secondaryColor;
+        }
+
+        function renderVocabulary() {
+            const container = document.getElementById('vocabContainer');
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            container.innerHTML = '';
+            
+            Object.keys(vocabularyData).forEach((lesson, index) => {
+                if (currentFilter !== 'all' && currentFilter !== lesson) return;
+                
+                const words = vocabularyData[lesson];
+                const filteredWords = words.filter(([char, pinyin, meaning]) => 
+                    char.toLowerCase().includes(searchTerm) ||
+                    pinyin.toLowerCase().includes(searchTerm) ||
+                    meaning.toLowerCase().includes(searchTerm)
+                );
+                
+                if (filteredWords.length === 0) return;
+                
+                const lessonDiv = document.createElement('div');
+                lessonDiv.className = 'mb-8 bg-white rounded-lg shadow-lg overflow-hidden';
+                
+                lessonDiv.innerHTML = `
+                    <div class="lesson-header text-white font-bold py-4 px-6">
+                        ${lesson}
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-16">No</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Karakter</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Pinyin</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Arti</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                ${filteredWords.map((word, idx) => `
+                                    <tr class="vocab-row">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${idx + 1}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-lg font-semibold" style="font-family: SimSun, serif; color: #dc2626;">${word[0]}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm">${word[1]}</td>
+                                        <td class="px-6 py-4 text-sm">${word[2]}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                
+                container.appendChild(lessonDiv);
+            });
+            
+            if (container.children.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-500 py-12 text-lg">Tidak ada hasil ditemukan</div>';
+            }
+        }
+
+        function showAllLessons() {
+            currentFilter = 'all';
+            const tabs = document.querySelectorAll('.lesson-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            renderVocabulary();
+        }
+
+        function filterLesson(lesson) {
+            currentFilter = lesson;
+            const tabs = document.querySelectorAll('.lesson-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            renderVocabulary();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderVocabulary);
+
+        const lessonTabContainer = document.getElementById('lessonTabs');
+        if (lessonTabContainer) {
+            Object.keys(vocabularyData).forEach(lesson => {
+                const tab = document.createElement('button');
+                tab.className = 'lesson-tab px-4 py-2 rounded-md font-semibold transition';
+                tab.textContent = lesson;
+                tab.onclick = () => filterLesson(lesson);
+                lessonTabContainer.appendChild(tab);
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                            set: (value) => {
+                                config.secondary_action_color = value;
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle]
+                ])
+            });
+        }
+
+        renderVocabulary();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9afba567f2d87a21',t:'MTc2NjAyOTMwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
